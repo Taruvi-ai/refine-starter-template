@@ -32,8 +32,9 @@ _.sln
 .env
 .env.local
 
-# Taruvi skills — fetched latest on every `npm install` (postinstall), never
-# committed, so installs stay reproducible and the tree never drifts.
+# Taruvi frontend skill (taruvi-refine-providers) — fetched latest on every
+# `npm install` (postinstall), never committed. The backend skill + MCP come
+# from the TaruviBase plugin, not this repo.
 # context7-mcp and the .kiro/skills symlink are NOT Taruvi skills — they stay tracked.
 .agents/skills/
 .codex/skills/taruvi-*

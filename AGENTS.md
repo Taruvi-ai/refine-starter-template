@@ -63,14 +63,22 @@ For anything touching Taruvi, `@taruvi/sdk`, or `@taruvi/refine-providers`, **re
 the relevant skill before writing code** — do not implement from memory:
 
 - **Backend** (schema, Cerbos policies, roles/users, buckets, secrets, analytics,
-  raw SQL, Python functions): `.agents/skills/taruvi-app-developer/SKILL.md`
+  raw SQL, Python functions): the `taruvi-app-developer` skill, provided by the
+  **TaruviBase plugin** (see below) — load it by name
 - **Frontend** (Refine providers, hooks, list/dashboard/form UX, auth, access
   control): `.agents/skills/taruvi-refine-providers/SKILL.md`
 
-Each SKILL.md routes you to its module references. If the skills are missing,
-install them: `npx skills add Taruvi-ai/taruvi-skills`. They install automatically
-(latest) via `postinstall` on every `npm install`, so they are not committed to
-the repo — a bare clone without installing won't have them.
+Each SKILL.md routes you to its module references.
+
+- **Backend skill + Taruvi MCP** come from the TaruviBase plugin, not this repo.
+  Install it once: `npx plugins add Taruvi-ai/taruvibase-plugin` (Claude Code:
+  `/plugin marketplace add Taruvi-ai/taruvibase-plugin`, then
+  `/plugin install taruvibase@taruvibase`). If `taruvi-app-developer` or the
+  `mcp__taruvi__*` tools are missing, stop and tell the user to install it.
+- **Frontend skill** (`taruvi-refine-providers`) installs automatically (latest)
+  via `postinstall` on every `npm install`, so it is not committed. If it is
+  missing (offline install), run
+  `npx skills add Taruvi-ai/taruvi-skills --skill taruvi-refine-providers`.
 
 The skills are the source of truth for **Refine v5 syntax**, provider `meta`
 options, hook return shapes, and production UX patterns. Don't duplicate that here
@@ -164,7 +172,9 @@ TARUVI_API_KEY=<key>
 TARUVI_APP_SLUG=<app-slug>
 ```
 `src/taruviClient.ts` builds the `@taruvi/sdk` `Client` from these; all providers
-use it. Run `npm run setup` to generate `.env` + `.mcp.json` interactively.
+use it. Create `.env` by asking your agent to **"setup taruvibase"** (TaruviBase
+plugin), or copy `.env.example` and fill it in. `TARUVI_API_KEY` comes from
+TaruviBase Console → your app's **Settings → Connect**.
 
 ## Deployment
 
