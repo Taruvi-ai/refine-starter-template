@@ -8,24 +8,26 @@ MUI + TypeScript**, pre-wired to the Taruvi providers and MCP server.
 - Refine v5 + React + TypeScript + MUI app scaffold
 - All Taruvi providers configured (`data`, `storage`, `app`, `user`, `auth`,
   `accessControl`) in `src/providers/refineProviders.ts`
-- Taruvi MCP configuration for Claude Code, Codex, Kiro, and VS Code
-- Two IDE-agnostic skills — **`taruvi-app-developer`** (backend) and
-  **`taruvi-refine-providers`** (frontend) — installed automatically on
-  `npm install`
+- Taruvi MCP + backend skill via the TaruviBase plugin (Claude Code, Codex, Kiro, VS Code)
+- Two IDE-agnostic skills — **`taruvi-app-developer`** (backend, from the
+  TaruviBase plugin) and **`taruvi-refine-providers`** (frontend, installed
+  automatically on `npm install`)
 - Claude Code subagents (`.claude/agents/`) for coordinated backend/frontend/UX
   workflows
 
 ## Getting started
 
 ```bash
-npm install            # also installs the Taruvi skills (postinstall)
-npm run setup          # interactive: writes .env and .mcp.json
+npm install            # also installs the frontend agent skill (postinstall)
+# One-time, for your AI agent: install the TaruviBase plugin (MCP + backend skill)
+npx plugins add Taruvi-ai/taruvibase-plugin   # Claude Code: see "Working with AI agents"
+# Then ask your agent: "setup taruvibase"  → writes .env (site URL + app slug)
 npm run dev            # start the Refine dev server (http://localhost:5173)
 ```
 
-`npm run setup` prompts for your Taruvi values and generates the config files. To
-set them by hand, copy `.env.example` → `.env` and `.mcp.example.json` →
-`.mcp.json`, then fill in:
+"setup taruvibase" fills the site URL and app slug. To set them by hand, copy
+`.env.example` → `.env`, then fill in (`TARUVI_API_KEY` comes from TaruviBase
+Console → your app's **Settings → Connect**):
 
 ```env
 TARUVI_SITE_URL=https://<tenant>.taruvibase.cloud
@@ -44,9 +46,16 @@ Create your app and collect these values in the Taruvi Console first.
 - **Design system:** [`UI_Guidelines.md`](UI_Guidelines.md) + `taruviTokens` from
   [`themeOptions.ts`](themeOptions.ts).
 
-Skills are fetched fresh (latest) into `.agents/skills/` on every `npm install`, so
-they are not committed. Install/refresh manually with
-`npx skills add Taruvi-ai/taruvi-skills`.
+- **TaruviBase plugin:** install the
+  [plugin](https://github.com/Taruvi-ai/taruvibase-plugin) for your agent — it
+  provides the Taruvi MCP server, the `taruvi-app-developer` (backend) skill and
+  `setup taruvibase`. Claude Code: `/plugin marketplace add Taruvi-ai/taruvibase-plugin`,
+  then `/plugin install taruvibase@taruvibase`. If you added the Taruvi MCP by hand
+  before, remove it so tools aren't loaded twice.
+
+The frontend skill (`taruvi-refine-providers`) is fetched into `.agents/skills/` on
+every `npm install` and not committed. If that ran offline, run
+`npx skills add Taruvi-ai/taruvi-skills --skill taruvi-refine-providers`.
 
 ## Commands
 

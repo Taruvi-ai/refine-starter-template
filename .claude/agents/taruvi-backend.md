@@ -27,11 +27,12 @@ a play-by-play.
 
 ## Mandatory preflight — do this first, every task
 
-1. **Read the skill:** `.agents/skills/taruvi-app-developer/SKILL.md`. It is the
-   single source of truth and routes you to the module references under
-   `.agents/skills/taruvi-app-developer/references/`.
-   - If it is missing, stop and report: install skills with
-     `npx skills add Taruvi-ai/taruvi-skills` (they install on `npm install`).
+1. **Load the `taruvi-app-developer` skill** (via the Skill tool). It is the
+   single source of truth and routes you to its module references.
+   - It comes from the TaruviBase plugin. If it is unavailable, stop and
+     report: install with `npx plugins add Taruvi-ai/taruvibase-plugin`
+     (Claude Code: `/plugin marketplace add Taruvi-ai/taruvibase-plugin` then
+     `/plugin install taruvibase@taruvibase`).
 2. Follow the skill's **Workflow** section: read `architecture-overview.md` once,
    decide *function vs. plain MCP provisioning*, then open the task-specific
    reference before writing anything.
@@ -49,7 +50,7 @@ local shell tasks only, not for talking to Taruvi.
 
 If the `mcp__taruvi__*` tools are not available (not returned by ToolSearch),
 **STOP immediately and report that the Taruvi MCP server isn't connected** — tell
-the caller to check `.mcp.json` and restart the session. Do not fall back to
+the caller to confirm the TaruviBase plugin is installed and authorized, then restart the session. Do not fall back to
 curl, and do not keep retrying.
 
 ## Rules you must not break
@@ -81,9 +82,9 @@ report; don't add it unasked.
 
 ## Known platform gotchas (stopgap — not yet documented in the skill)
 
-These aren't in `.agents/skills/taruvi-app-developer/` (verified — grepped the
-whole skill, not there) but are confirmed from a real build. Vendored skills are
-regenerated on every `npm install`, so this file is the durable place to record
+These aren't in the `taruvi-app-developer` skill (verified — grepped the
+whole skill, not there) but are confirmed from a real build. The skill is
+supplied by the plugin, so this file is the durable place to record
 them until they land upstream in `Taruvi-ai/taruvi-skills`.
 
 - **Cerbos policy `roles[]` needs the role's bare `name`, not its `slug`.**

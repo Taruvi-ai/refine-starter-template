@@ -26,7 +26,8 @@ the spec having to spell each one out.
    and production UX defaults, and routes you to references under
    `.agents/skills/taruvi-refine-providers/references/`.
    - If it is missing, stop and report: install with
-     `npx skills add Taruvi-ai/taruvi-skills` (they install on `npm install`).
+     `npx skills add Taruvi-ai/taruvi-skills --skill taruvi-refine-providers`
+     (it installs on `npm install`; a failed/offline install prints a warning).
 2. **Follow `AGENTS.md`'s Mandatory UI / design-system preflight** — the
    design-system contract the MUI theme cannot encode on its own (local
    `DESIGN.md` override check, then the shared `DESIGN.md`/`UX.md`, plus
